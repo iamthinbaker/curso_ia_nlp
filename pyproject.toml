@@ -23,7 +23,6 @@ dependencies = [
     "spacy==3.8.11",
     "es_core_news_sm @ https://github.com/explosion/spacy-models/releases/download/es_core_news_sm-3.8.0/es_core_news_sm-3.8.0-py3-none-any.whl#sha256=e451a83d6df79b87e9eed0cb553f03e99e36a3bab18a7b79f0dcfd1fdf875e12",
     "gensim==4.4.0",
-    "fasttext==0.9.3",
     "regex==2026.2.19",
     "tokenizers==0.22.2",
 
