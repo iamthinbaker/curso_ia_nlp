@@ -48,6 +48,7 @@ dependencies = [
 
     "torch",
     "peft",
+    "jax",
     "langdetect",
     "newspaper3k",
 ]

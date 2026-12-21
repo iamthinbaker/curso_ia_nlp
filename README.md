@@ -60,7 +60,7 @@ Aunque parte del contenido pueda parecer menos utilizado en producción tras la 
 - Redes Neuronales
 - Word2Vec
 
-**[8. Large Language Models](./lessons/08_nlp_dl_large_language_models/nlp_df_large_larnguage_models.ipynb)**
+**[8. Large Language Models](./lessons/08_nlp_dl_large_language_models/nlp_df_large_language_models.ipynb)**
 - Arquitectura y funcionamiento de LLMs
 - Chat e Instruction Models
 
