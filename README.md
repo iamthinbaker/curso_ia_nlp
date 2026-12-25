@@ -64,6 +64,10 @@ Aunque parte del contenido pueda parecer menos utilizado en producción tras la 
 - Arquitectura y funcionamiento de LLMs
 - Chat e Instruction Models
 
+**[9. Bidirectional Encoders](./lessons/09_nlp_dl_bidirectional_encoders/nlp_dl_bidirectional_encoders.ipynb)**
+- Arquitectura y funcionamiento de BERT
+- Decision Models
+
 ---
 
 ## Contribución

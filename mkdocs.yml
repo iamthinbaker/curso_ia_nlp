@@ -86,6 +86,8 @@ nav:
     - lessons/07_nlp_dl_word_embeddings/nlp_dl_word_embeddings.ipynb
   - "8. NLP y DL - Large Language Models":
     - lessons/08_nlp_dl_large_language_models/nlp_df_large_language_models.ipynb
+  - "9. NLP y DL - Bidirectional Encoders":
+    - lessons/09_nlp_dl_bidirectional_encoders/nlp_dl_bidirectional_encoders.ipynb
   - "Preguntas de Entrevista":
     - "Generales": lessons/preguntas_entrevista/general.md
     - "Machine Learning": lessons/preguntas_entrevista/machine_learning.md
