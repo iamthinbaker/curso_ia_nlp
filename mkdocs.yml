@@ -1,19 +1,26 @@
 site_name: Curso de IA y NLP
-site_url: https://thinbaker.com/
+site_url: https://thinbaker.com/curso_ia_nlp/
+site_description: Curso práctico y gratuito de Inteligencia Artificial y NLP en español, desde Machine Learning hasta los LLMs
 repo_url: https://github.com/iamthinbaker/curso_ia_nlp
 repo_name: iamthinbaker/curso_ia_nlp
 edit_uri: edit/main/
 
 docs_dir: docs
 site_dir: site
+exclude_docs: |  # Plantillas del tema, no son contenido
+  /overrides/
 
 theme:
   name: material
+  language: es
+  custom_dir: docs/overrides
   favicon: assets/images/favicon.svg
   features:
     - navigation.sections
-    - navigation.indexes
+    - navigation.footer  # Botones de anterior / siguiente
     - navigation.top
+    - toc.follow
+    - content.tooltips  # Vista previa de la ruta de aprendizaje
     - search.suggest
     - search.highlight
   palette:
@@ -54,10 +61,13 @@ plugins:
   - search
   - mkdocs-jupyter:
       execute: false
-      include_source: true
+      ignore_h1_titles: true  # Usa los títulos del nav, no los del notebook
+      no_prompt: true  # Oculta los In [ ] / Out [ ]
+      toc_depth: 2
 
 markdown_extensions:
   - admonition
+  - md_in_html  # Markdown dentro de <div markdown>
   - pymdownx.details
   - pymdownx.superfences
   - toc:
@@ -65,30 +75,24 @@ markdown_extensions:
 
 nav:
   - Inicio: README.md
-  - "1. Introducción - ¿Qué es Machine Learning?":
-    - lessons/01_introduccion_que_es_ml/introduccion_que_es_ml.ipynb
-    - "Predicción: California House Pricing": lessons/01_introduccion_que_es_ml/prediccion_california_house_prizing.ipynb
-  - "2. Introducción - Tipos de Machine Learning":
-    - lessons/02_introduccion_tipos_ml/introduccion_tipos_ml.ipynb
-    - "Clasificación: Penguin Species": lessons/02_introduccion_tipos_ml/clasificacion_penguin_species.ipynb
-  - "3. Introducción - Análisis Exploratorio":
-    - lessons/03_introduccion_analisis_exploratorio/introduccion_analisis_exploratorio.ipynb
-  - "4. NLP y ML - Representación Numérica de Texto":
-    - lessons/04_nlp_ml_representacion_numerica/nlp_ml_representacion_numerica.ipynb
-    - "Buscador TF-IDF": lessons/04_nlp_ml_representacion_numerica/buscador_tfidf.ipynb
-  - "5. NLP y ML - Aprendizaje Supervisado":
-    - lessons/05_nlp_ml_aprendizaje_supervisado/nlp_ml_aprendizaje_supervisado.ipynb
-    - "Corrector Noise Channel": lessons/05_nlp_ml_aprendizaje_supervisado/corrector_noise_channel.ipynb
-  - "6. NLP y ML - Aprendizaje No Supervisado":
-    - lessons/06_nlp_ml_aprendizaje_no_supervisado/nlp_ml_aprendizaje_no_supervisado.ipynb
-    - "Traductor con N-Gramas": lessons/06_nlp_ml_aprendizaje_no_supervisado/traductor_con_ngramas.ipynb
-  - "7. NLP y DL - Word Embeddings":
-    - lessons/07_nlp_dl_word_embeddings/nlp_dl_word_embeddings.ipynb
-  - "8. NLP y DL - Large Language Models":
-    - lessons/08_nlp_dl_large_language_models/nlp_df_large_language_models.ipynb
-  - "9. NLP y DL - Bidirectional Encoders":
-    - lessons/09_nlp_dl_bidirectional_encoders/nlp_dl_bidirectional_encoders.ipynb
-  - "Preguntas de Entrevista":
+  - "I. Introducción al Machine Learning":
+    - "1. ¿Qué es Machine Learning?": lessons/01_introduccion_que_es_ml/introduccion_que_es_ml.ipynb
+    - "Solución: Precio de viviendas": lessons/01_introduccion_que_es_ml/prediccion_california_house_prizing.ipynb
+    - "2. Tipos de Machine Learning": lessons/02_introduccion_tipos_ml/introduccion_tipos_ml.ipynb
+    - "Solución: Especies de pingüinos": lessons/02_introduccion_tipos_ml/clasificacion_penguin_species.ipynb
+    - "3. Análisis Exploratorio de Datos": lessons/03_introduccion_analisis_exploratorio/introduccion_analisis_exploratorio.ipynb
+  - "II. NLP con Machine Learning":
+    - "4. Representación numérica de texto": lessons/04_nlp_ml_representacion_numerica/nlp_ml_representacion_numerica.ipynb
+    - "Solución: Buscador híbrido": lessons/04_nlp_ml_representacion_numerica/buscador_tfidf.ipynb
+    - "5. Clasificación de texto": lessons/05_nlp_ml_aprendizaje_supervisado/nlp_ml_aprendizaje_supervisado.ipynb
+    - "Solución: Corrector ortográfico": lessons/05_nlp_ml_aprendizaje_supervisado/corrector_noise_channel.ipynb
+    - "6. Grafos, temas y modelos de lenguaje": lessons/06_nlp_ml_aprendizaje_no_supervisado/nlp_ml_aprendizaje_no_supervisado.ipynb
+    - "Solución: Traductor con n-gramas": lessons/06_nlp_ml_aprendizaje_no_supervisado/traductor_con_ngramas.ipynb
+  - "III. NLP con Deep Learning":
+    - "7. Redes neuronales y Word Embeddings": lessons/07_nlp_dl_word_embeddings/nlp_dl_word_embeddings.ipynb
+    - "8. Large Language Models": lessons/08_nlp_dl_large_language_models/nlp_df_large_language_models.ipynb
+    - "9. BERT y Decision Models": lessons/09_nlp_dl_bidirectional_encoders/nlp_dl_bidirectional_encoders.ipynb
+  - "Preguntas de entrevista":
     - "Generales": lessons/preguntas_entrevista/general.md
     - "Machine Learning": lessons/preguntas_entrevista/machine_learning.md
     - "Deep Learning": lessons/preguntas_entrevista/deep_learning.md
