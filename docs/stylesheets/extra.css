@@ -1,5 +1,5 @@
 /* ================================================================
-   DeepGBoost Docs — Design tokens from delgadopanadero.com
+   Curso de IA y NLP — Design tokens from delgadopanadero.com
    ================================================================ */
 
 /* ── Light mode ──────────────────────────────────────────────── */
@@ -93,4 +93,117 @@
 .md-tabs__link--active,
 .md-tabs__link:hover {
   color: var(--md-primary-bg-color);
+}
+
+/* ── Notebooks — lectura tipo libro ─────────────────────────── */
+/* Oculta avisos y barras de progreso (stderr), que no aportan al leer */
+.jp-OutputArea-output[data-mime-type="application/vnd.jupyter.stderr"] {
+  display: none;
+}
+
+/* Las tablas anchas se desplazan dentro de su hueco */
+.jp-RenderedHTML.jp-OutputArea-output {
+  overflow-x: auto;
+}
+
+/* ── Menú lateral — sangra las páginas de cada bloque ───────── */
+@media screen and (min-width: 76.25em) {
+  .md-nav--primary .md-nav__item--section > .md-nav {
+    margin-left: 0;  /* El tema pone un margen negativo que quita la sangría */
+  }
+}
+
+/* ── Imágenes de los notebooks — mismo ancho que el texto ───── */
+.jp-MarkdownOutput img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ── Ruta de aprendizaje — línea temporal vertical (README) ─── */
+.md-typeset .ruta {
+  counter-reset: leccion;  /* La numeración sigue de una etapa a otra */
+}
+
+.md-typeset .ruta > p {
+  margin: 1.2rem 0 0.4rem;
+  color: var(--md-typeset-a-color);
+}
+
+.md-typeset .ruta > p em {
+  color: var(--md-default-fg-color--light);
+}
+
+.md-typeset .ruta ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.md-typeset .ruta li {
+  position: relative;
+  margin: 0;
+  border-radius: 0.4rem;
+  counter-increment: leccion;
+  transition: background-color 125ms;
+}
+
+/* Línea vertical */
+.md-typeset .ruta li::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 1.4rem;
+  width: 0.1rem;
+  background-color: var(--md-primary-fg-color);
+}
+
+.md-typeset .ruta li:first-child::before { top: 50%; }
+.md-typeset .ruta li:last-child::before { bottom: 50%; }
+
+/* Número de la lección */
+.md-typeset .ruta li::after {
+  content: counter(leccion);
+  position: absolute;
+  top: calc(50% - 0.7rem);
+  left: 0.75rem;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  background-color: var(--md-primary-fg-color);
+  color: var(--md-primary-bg-color);
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.4rem;
+  text-align: center;
+  transition: transform 125ms;
+}
+
+/* El enlace ocupa toda la fila: se puede pulsar en cualquier punto */
+.md-typeset .ruta li a {
+  display: block;
+  padding: 0.5rem 0.8rem 0.5rem 3rem;
+  color: var(--md-default-fg-color--light);
+}
+
+.md-typeset .ruta li a strong {
+  color: var(--md-typeset-a-color);
+}
+
+.md-typeset .ruta li:hover,
+.md-typeset .ruta li:focus-within {
+  background-color: var(--md-accent-fg-color--transparent);
+}
+
+.md-typeset .ruta li:hover::after,
+.md-typeset .ruta li:focus-within::after {
+  transform: scale(1.15);
+}
+
+/* Vista previa al pasar el cursor */
+.md-tooltip2[role="tooltip"] > .md-tooltip2__inner {
+  border: 0.05rem solid var(--md-typeset-a-color);
+  font-size: 0.65rem;
+  font-weight: 400;
 }

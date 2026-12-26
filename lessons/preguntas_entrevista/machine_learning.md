@@ -30,8 +30,8 @@ Preguntas sobre conceptos fundamentales de Machine Learning: definiciones, tipos
 
 ??? question "¿Cuál es la diferencia entre Precision y Recall?"
 
-    - Para problemas donde fallar un positivo es muy grave (decir a un enfermo de cáncer que no tiene cáncer) es más importante el **Precision**.
-    - Para problemas donde fallar un negativo es más grave (perder a un cliente que sí se iba a ir) es mejor el **Recall**.
+    - **Recall**: es más importante cuando lo grave es dejar escapar un positivo (decir a un enfermo de cáncer que está sano).
+    - **Precision**: es más importante cuando lo grave es dar una falsa alarma (mandar a spam un correo importante).
 
 ??? question "¿Qué librerías conoces?"
 
