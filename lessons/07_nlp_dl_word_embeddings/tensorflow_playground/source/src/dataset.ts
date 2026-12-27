@@ -206,6 +206,51 @@ export function classifyXORData(numSamples: number, noise: number):
   return points;
 }
 
+export function classifyMoonsData(numSamples: number, noise: number):
+    Example2D[] {
+  let points: Example2D[] = [];
+  let n = numSamples / 2;
+
+  // Two interleaving half circles, centred and scaled to the [-6, 6] domain.
+  function genMoon(label: number) {
+    for (let i = 0; i < n; i++) {
+      let t = randUniform(0, Math.PI);
+      let x = label === 1 ? Math.cos(t) : 1 - Math.cos(t);
+      let y = label === 1 ? Math.sin(t) : 0.5 - Math.sin(t);
+      points.push({
+        x: 3.5 * (x - 0.5) + randUniform(-1, 1) * noise * 2,
+        y: 3.5 * (y - 0.25) + randUniform(-1, 1) * noise * 2,
+        label
+      });
+    }
+  }
+
+  genMoon(1); // Positive examples (upper moon).
+  genMoon(-1); // Negative examples (lower moon).
+  return points;
+}
+
+export function classifyCheckerboardData(numSamples: number, noise: number):
+    Example2D[] {
+  // 3x3 board with squares of side 4 over the [-6, 6] domain.
+  function getCheckerboardLabel(p: Point) {
+    let parity = (Math.floor((p.x + 6) / 4) + Math.floor((p.y + 6) / 4)) & 1;
+    return parity ? -1 : 1;
+  }
+
+  let points: Example2D[] = [];
+  for (let i = 0; i < numSamples; i++) {
+    // Random square, leaving a small gap between squares (like the XOR data).
+    let x = 4 * Math.floor(randUniform(0, 3)) - 6 + randUniform(0.3, 3.7);
+    let y = 4 * Math.floor(randUniform(0, 3)) - 6 + randUniform(0.3, 3.7);
+    let noiseX = randUniform(-4, 4) * noise;
+    let noiseY = randUniform(-4, 4) * noise;
+    let label = getCheckerboardLabel({x: x + noiseX, y: y + noiseY});
+    points.push({x, y, label});
+  }
+  return points;
+}
+
 /**
  * Returns a sample from a uniform [a, b] distribution.
  * Uses the seedrandom library as the random generator.
